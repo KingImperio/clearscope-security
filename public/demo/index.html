@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fintrage — Live Exploit Evidence (C10 + C12)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#070b14;--card:#0f172a;--card2:#131f36;--border:#1e293b;
+  --text:#e2e8f0;--muted:#7c8ba1;--bright:#f8fafc;
+  --red:#ef4444;--redbg:rgba(239,68,68,.09);--amber:#f59e0b;--amberbg:rgba(245,158,11,.09);
+  --green:#22c55e;--greenbg:rgba(34,197,94,.09);--blue:#3b82f6;--bluebg:rgba(59,130,246,.09);
+  --cyan:#06b6d4;--purple:#a855f7;
+}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.top-in{max-width:1180px;margin:0 auto;padding:0 1.5rem;height:58px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:.95rem;color:var(--bright);letter-spacing:-.01em}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.top nav{display:flex;gap:1.4rem}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600;transition:color .2s}
+.top nav a:hover{color:var(--bright)}
+
+/* hero */
+.hero{max-width:1180px;margin:0 auto;padding:4.5rem 1.5rem 3rem}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border:1px solid rgba(239,68,68,.35);background:var(--redbg);color:#fca5a5;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;color:var(--bright);max-width:20ch}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,#f87171,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lede{margin-top:1.2rem;max-width:62ch;color:var(--muted);font-size:1.02rem}
+.hero p.lede strong{color:var(--text);font-weight:600}
+
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2.5rem}
+.vcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.4rem;position:relative;overflow:hidden}
+.vcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.vcard.bad::before{background:var(--red)}
+.vcard.warn::before{background:var(--amber)}
+.vcard .lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.vcard .val{font-size:1.35rem;font-weight:800;color:var(--bright);margin-top:.2rem;letter-spacing:-.02em}
+.vcard .val.red{color:var(--red)}
+.vcard .sub{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+
+/* sections */
+section.wrap{max-width:1180px;margin:0 auto;padding:3.5rem 1.5rem}
+.shead{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem}
+.shead .id{font-family:'Fira Code',monospace;font-size:.75rem;font-weight:800;padding:.28rem .6rem;border-radius:6px;background:var(--redbg);color:var(--red);border:1px solid rgba(239,68,68,.25);letter-spacing:.05em}
+.shead .id.amber{background:var(--amberbg);color:var(--amber);border-color:rgba(245,158,11,.25)}
+.shead h2{font-size:1.55rem;font-weight:800;color:var(--bright);letter-spacing:-.02em}
+.shead .sev{margin-left:auto;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:.3rem .7rem;border-radius:100px;background:var(--redbg);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.shead .sev.amber{background:var(--amberbg);color:var(--amber);border-color:rgba(245,158,11,.3)}
+.sdesc{color:var(--muted);max-width:75ch;margin-bottom:2rem;font-size:.95rem}
+.sdesc strong{color:var(--text)}
+
+/* exploit flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.75rem;margin-bottom:2rem}
+.step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;position:relative}
+.step .n{font-family:'Fira Code',monospace;font-size:.7rem;font-weight:800;color:var(--blue);margin-bottom:.4rem;letter-spacing:.1em}
+.step h4{font-size:.88rem;color:var(--bright);font-weight:700;margin-bottom:.3rem}
+.step p{font-size:.79rem;color:var(--muted);line-height:1.55}
+
+/* evidence grid */
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.shot{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.shot img{width:100%;display:block;border-bottom:1px solid var(--border)}
+.shot .cap{padding:.85rem 1.1rem;font-size:.78rem;color:var(--muted)}
+.shot .cap b{color:var(--text);display:block;font-size:.83rem;margin-bottom:.15rem}
+
+/* code */
+pre{background:#050910;border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.25rem;overflow-x:auto;font-family:'Fira Code','Courier New',monospace;font-size:.78rem;line-height:1.7;color:#cbd5e1;margin-bottom:1.5rem}
+pre .c{color:#64748b}
+pre .g{color:#4ade80}
+pre .r{color:#f87171}
+pre .y{color:#fbbf24}
+pre .b{color:#60a5fa}
+
+/* stat strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin-bottom:1.75rem}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem;text-align:center}
+.sbox .big{font-size:1.5rem;font-weight:800;letter-spacing:-.03em;color:var(--bright)}
+.sbox .big.red{color:var(--red)}
+.sbox .big.green{color:var(--green)}
+.sbox .big.amber{color:var(--amber)}
+.sbox .cap{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin-top:.2rem}
+
+/* attempt chart */
+.chart{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.5rem}
+.chart h4{font-size:.9rem;color:var(--bright);font-weight:700;margin-bottom:.25rem}
+.chart .sub{font-size:.75rem;color:var(--muted);margin-bottom:1.1rem}
+.attempts{display:flex;align-items:flex-end;gap:3px;height:80px;margin-bottom:.6rem}
+.attempts i{flex:1;background:linear-gradient(180deg,#ef4444,#991b1b);border-radius:2px 2px 0 0;height:0;transition:height .5s cubic-bezier(.2,.8,.2,1);min-height:4px}
+.attempts i.blocked{background:linear-gradient(180deg,#22c55e,#15803d)}
+.legend{display:flex;gap:1.25rem;font-size:.72rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:.4rem}
+.legend .dot{width:8px;height:8px;border-radius:2px}
+
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:14px;margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{background:rgba(255,255,255,.025);padding:.85rem 1.1rem;text-align:left;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.8rem 1.1rem;border-bottom:1px solid var(--border);color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+td.mono{font-family:'Fira Code',monospace;font-size:.79rem;color:#cbd5e1}
+.pill{display:inline-block;padding:.15rem .5rem;border-radius:5px;font-size:.68rem;font-weight:800;letter-spacing:.03em}
+.pill.fail{background:var(--redbg);color:var(--red)}
+.pill.ok{background:var(--greenbg);color:var(--green)}
+.pill.warn{background:var(--amberbg);color:var(--amber)}
+
+/* fix */
+.fix{background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(59,130,246,.05));border:1px solid rgba(34,197,94,.25);border-radius:14px;padding:1.5rem}
+.fix h3{font-size:1rem;color:var(--green);font-weight:800;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
+.fix ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.fix li{font-size:.85rem;color:var(--muted);padding-left:1.4rem;position:relative}
+.fix li::before{content:'→';position:absolute;left:0;color:var(--green);font-weight:700}
+.fix li b{color:var(--text);font-weight:600}
+.fix code{background:rgba(255,255,255,.06);padding:.12rem .38rem;border-radius:4px;font-family:'Fira Code',monospace;font-size:.76rem;color:#7dd3fc}
+
+/* ethics */
+.ethics{max-width:1180px;margin:0 auto 3rem;padding:0 1.5rem}
+.ethics .box{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:1.4rem 1.6rem;font-size:.82rem;color:var(--muted)}
+.ethics .box b{color:var(--amber);display:block;margin-bottom:.4rem;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+
+/* cta */
+.cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.35rem;border-radius:10px;font-size:.85rem;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 6px 24px rgba(239,68,68,.25)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn.ghost:hover{border-color:var(--blue)}
+
+footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;color:#475569;font-size:.75rem}
+
+@media(max-width:760px){
+  .evidence{grid-template-columns:1fr}
+  .top nav{display:none}
+  .hero{padding-top:3rem}
+  .attempts{height:60px}
+}
+</style>
+<link rel="stylesheet" href="demo-refine.css">
+</head>
+<body>
+<a class="cs-skip" href="#main">Skip to content</a>
+<a id="main"></a>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand"><span class="pulse"></span> Fintrage — Live Exploit Evidence</div>
+    <nav>
+      <a href="#c10">C10 · Clickjacking</a>
+      <a href="#c12">C12 · Brute-force</a>
+      <a href="/takeover.html" style="color:#f87171">Live takeover →</a>
+      <a href="#fix">The Fix</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="kicker">Confirmed on live production · 27 Nov 2026</div>
+  <h1>Two exploits that <em>still work</em> on fintrage.com.ng today</h1>
+  <p class="lede">
+    These are not theoretical. Both were executed against the live site and backend.
+    <strong>No X-Frame-Options</strong> lets any website frame the real login page, and
+    <strong>no rate limiting</strong> lets an attacker guess passwords forever. Either one,
+    alone, can hand an attacker a customer or admin account.
+  </p>
+
+  <div class="verdict">
+    <div class="vcard bad">
+      <div class="lbl">C10 — Clickjacking</div>
+      <div class="val red">Exploitable</div>
+      <div class="sub">Real site rendered inside an attacker iframe</div>
+    </div>
+    <div class="vcard bad">
+      <div class="lbl">C12 — Brute force</div>
+      <div class="val red">0 / 40 blocked</div>
+      <div class="sub">Unlimited attempts, no lockout, no CAPTCHA</div>
+    </div>
+    <div class="vcard warn">
+      <div class="lbl">Combined exposure</div>
+      <div class="val">Account takeover</div>
+      <div class="sub">Credentials stolen or guessed, then reused</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= C10 ================= -->
+<section class="wrap" id="c10">
+  <div class="shead">
+    <span class="id">C10</span>
+    <h2>Clickjacking — the real login page can be framed</h2>
+    <span class="sev">Critical</span>
+  </div>
+  <p class="sdesc">
+    The site sends <strong>no <code>X-Frame-Options</code></strong> and <strong>no <code>CSP frame-ancestors</code></strong>.
+    That means any domain on the internet can load <code>https://www.fintrage.com.ng/</code> inside an invisible iframe
+    and lay its own fake page on top. The victim sees a "claim your bonus" page; their clicks and keystrokes land on the real Fintrage form.
+  </p>
+
+  <div class="flow">
+    <div class="step">
+      <div class="n">STEP 01</div>
+      <h4>Attacker builds a lure</h4>
+      <p>A fake "₦50,000 loyalty bonus" page. Cheap to make, highly convincing.</p>
+    </div>
+    <div class="step">
+      <div class="n">STEP 02</div>
+      <h4>Real site loaded underneath</h4>
+      <p>An iframe points at fintrage.com.ng at ~6% opacity. No header stops it.</p>
+    </div>
+    <div class="step">
+      <div class="n">STEP 03</div>
+      <h4>Click is redirected</h4>
+      <p>The fake button is aligned over the real "Login" button. The real modal opens.</p>
+    </div>
+    <div class="step">
+      <div class="n">STEP 04</div>
+      <h4>Credentials captured</h4>
+      <p>The user types into what they believe is the lure, but it is the real Fintrage login.</p>
+    </div>
+  </div>
+
+  <div class="evidence">
+    <div class="shot">
+      <img src="clickjack-fake2.jpg" alt="Attacker fake page with bonus offer">
+      <div class="cap"><b>What the victim sees</b>The attacker's page. Nothing here is Fintrage — except the invisible iframe underneath.</div>
+    </div>
+    <div class="shot">
+      <img src="clickjack-real.jpg" alt="Real Fintrage site loaded inside the iframe">
+      <div class="cap"><b>What is actually loaded underneath</b>The real fintrage.com.ng homepage, fully rendered inside the attacker's iframe. This is the proof.</div>
+    </div>
+  </div>
+
+  <pre><span class="c"># What the server returns for the homepage:</span>
+$ curl -sI https://www.fintrage.com.ng/ | grep -iE "x-frame|content-security"
+<span class="r">(no output — neither header exists)</span>
+
+<span class="c"># What a browser does with that:</span>
+&lt;iframe src="https://www.fintrage.com.ng/"&gt;&lt;/iframe&gt;
+<span class="g">✓ renders normally — clickjacking possible</span></pre>
+
+  <div class="cta">
+    <a class="btn red" href="/clickjack.html" target="_blank">▶ Open the live clickjacking PoC</a>
+    <a class="btn ghost" href="/takeover.html">▶ Live account takeover evidence</a>
+    <a class="btn ghost" href="#c12">Next: brute-force evidence →</a>
+  </div>
+</section>
+
+<!-- ================= C12 ================= -->
+<section class="wrap" id="c12">
+  <div class="shead">
+    <span class="id amber">C12</span>
+    <h2>No rate limiting — 40 attempts, zero blocks</h2>
+    <span class="sev amber">High</span>
+  </div>
+  <p class="sdesc">
+    The login endpoint accepted <strong>40 consecutive failed attempts</strong> from a single IP in 50 seconds and
+    never slowed down, never locked the account, never asked for a CAPTCHA, and never sent a
+    <code>Retry-After</code> or <code>X-RateLimit</code> header. The demo used a fake, non-existent account — no real user was targeted.
+  </p>
+
+  <div class="strip">
+    <div class="sbox"><div class="big red" data-count="40">0</div><div class="cap">Attempts sent</div></div>
+    <div class="sbox"><div class="big red" data-count="0">0</div><div class="cap">Attempts blocked</div></div>
+    <div class="sbox"><div class="big" data-count="50.45" data-dec="1" data-suffix="s">0</div><div class="cap">Total time</div></div>
+    <div class="sbox"><div class="big amber" data-count="68501" data-comma="1">0</div><div class="cap">Attempts / day / IP</div></div>
+  </div>
+
+  <div class="chart">
+    <h4>All 40 attempts — every single one allowed</h4>
+    <div class="sub">Each bar is one login attempt. Green would mean "blocked". There are no green bars.</div>
+    <div class="attempts" id="attempts"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:#ef4444"></i> HTTP 400 — password rejected, try again</span>
+      <span><i class="dot" style="background:#22c55e"></i> Blocked / rate-limited (never happened)</span>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Password space</th><th>Avg. time to crack</th><th>Worst case</th><th>Reality</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Common password list (10,000)</td><td class="mono">1.8 hours</td><td class="mono">3.5 hours</td><td><span class="pill fail">Trivial</span></td></tr>
+        <tr><td>6-digit PIN (1,000,000)</td><td class="mono">7.3 days</td><td class="mono">14.6 days</td><td><span class="pill fail">Trivial</span></td></tr>
+        <tr><td>8-char lowercase (208 billion)</td><td class="mono">4,176 years</td><td class="mono">8,352 years</td><td><span class="pill ok">Safe alone</span></td></tr>
+        <tr><td>8-char alphanumeric (2.8 trillion)</td><td class="mono">4.3M years</td><td class="mono">8.7M years</td><td><span class="pill ok">Safe alone</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <pre><span class="c"># Raw result from the live endpoint (fake account, 40 requests):</span>
+Status codes: <span class="r">{400: 40}</span>
+Total time: 50.45s  |  Avg latency: 1261 ms  |  Throughput: <span class="y">0.79 req/s</span>
+Blocked at: <span class="r">NEVER — no rate limit, no lockout</span>
+
+<span class="c"># Extrapolated from the same single IP:</span>
+48 attempts/min  |  2,854/hour  |  <span class="r">68,501/day</span>
+
+<span class="c"># And it scales linearly with a botnet:</span>
+100 IPs  →  6.8 million attempts/day
+1,000 IPs → 68.5 million attempts/day</pre>
+
+  <p class="sdesc" style="margin-bottom:0">
+    The important number is not the 40 — it is the <strong>0 blocked</strong>. Every password in the
+    "trivial" rows is reachable. The 8-character rows are only safe if the attacker uses one machine;
+    a botnet turns "4,000 years" into "40 years", and leaked-password lists make it far worse.
+    <strong>Credential stuffing is the real threat here</strong>: passwords reused from other breaches are tried in bulk,
+    and nothing on the backend stops it.
+  </p>
+</section>
+
+<!-- ================= FIX ================= -->
+<section class="wrap" id="fix">
+  <div class="shead">
+    <span class="id" style="background:var(--greenbg);color:var(--green);border-color:rgba(34,197,94,.3)">FIX</span>
+    <h2>Both are ~1 day of work</h2>
+    <span class="sev" style="background:var(--greenbg);color:var(--green);border-color:rgba(34,197,94,.3)">Low effort</span>
+  </div>
+  <p class="sdesc">
+    Neither requires a rewrite. Clickjacking is a header. Brute-force is a middleware and a lockout counter.
+    These are configuration omissions, not architectural problems — which is exactly why they should have been caught before launch.
+  </p>
+
+  <div class="fix">
+    <h3>✓ Clickjacking (C10)</h3>
+    <ul>
+      <li><b>Send <code>X-Frame-Options: DENY</code></b> on every response (site + API).</li>
+      <li><b>Or <code>Content-Security-Policy: frame-ancestors 'none'</code></b> — the modern equivalent.</li>
+      <li><b>Next.js:</b> add both in <code>headers()</code> inside <code>next.config.js</code>.</li>
+      <li><b>Express:</b> <code>app.use(helmet({ frameguard: { action: 'deny' } }))</code>.</li>
+    </ul>
+  </div>
+
+  <div class="fix" style="margin-top:1rem;background:linear-gradient(135deg,rgba(59,130,246,.07),rgba(168,85,247,.05));border-color:rgba(59,130,246,.25)">
+    <h3 style="color:var(--blue)">✓ Brute-force (C12)</h3>
+    <ul>
+      <li><b><code>express-rate-limit</code></b> on <code>/api/v1/login</code>, <code>/registration</code>, <code>/forgot-password</code> — e.g. 5 attempts / 15 min per IP <em>and</em> per identifier.</li>
+      <li><b>Account lockout with exponential backoff</b> after 5 failures; unlock via email, not a timer alone.</li>
+      <li><b>CAPTCHA / proof-of-work</b> after 3 failures.</li>
+      <li><b>Generic error messages</b> ("Invalid credentials") — also closes the enumeration in C2.</li>
+      <li><b>Alerting</b> on bursts of 400s from one IP or against one account.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="ethics">
+  <div class="box">
+    <b>Testing ethics &amp; scope</b>
+    Clickjacking was demonstrated with a local page framing the public homepage. Brute-force was run only against a
+    fake identifier (<code>bruteforce-demo-not-a-real-account@example.com</code>) with deliberately wrong passwords —
+    no real account was attacked, no password was cracked, and no customer data was accessed.
+    Total load: 40 requests, well under normal traffic. This is a demonstration of configuration gaps, not an intrusion.
+  </div>
+</div>
+
+<footer>
+  Fintrage.com.ng — live exploit evidence · 27 Nov 2026<br>
+  Companion to the full audit report · Evidence captured with browser automation and direct API requests
+</footer>
+
+<script>
+// Build 40 attempt bars, all "allowed"
+const box = document.getElementById('attempts');
+for (let i = 0; i < 40; i++) {
+  const b = document.createElement('i');
+  b.style.height = (55 + Math.round(Math.sin(i * 1.7) * 18 + Math.random() * 10)) + '%';
+  box.appendChild(b);
+}
+
+// Count-up animation
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.dec || '0');
+    const comma = el.dataset.comma === '1';
+    const suffix = el.dataset.suffix || '';
+    const start = performance.now();
+    const dur = 1200;
+    function tick(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      let v = target * eased;
+      let out = dec ? v.toFixed(dec) : Math.round(v).toString();
+      if (comma) out = Number(out).toLocaleString('en-US');
+      el.textContent = out + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', ev => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>

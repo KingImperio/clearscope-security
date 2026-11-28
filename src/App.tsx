@@ -268,19 +268,19 @@ export default function App() {
           <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
             <DangerCard id="C10" tag="Clickjacking" title="Your login can be wrapped in a transparent iframe" icon={<Frame className="size-5" />}
               body="No X-Frame-Options, no CSP frame-ancestors. We loaded the real site inside an attacker page at 6% opacity. A fake 'claim your bonus' button sits on top of your real Login. The user types into your real form — and never knows."
-              fix="X-Frame-Options: DENY + CSP frame-ancestors 'none'" href="http://localhost:8790/clickjack.html" label="Open live PoC" />
+              fix="X-Frame-Options: DENY + CSP frame-ancestors 'none'" href="/clearscope-security/demo/clickjack.html" label="Open live PoC" />
 
             {/* live sandbox in a shadcn Dialog */}
             <Dialog>
               <DialogTrigger asChild><Button variant="outline" size="sm" className="rounded-full w-full sm:w-auto mt-1">Open live sandbox</Button></DialogTrigger>
               <DialogContent className="max-w-3xl bg-card border-border">
                 <DialogHeader><DialogTitle>Clickjacking sandbox</DialogTitle><DialogDescription>The real site framed inside an attacker page.</DialogDescription></DialogHeader>
-                <iframe title="Clickjacking PoC" src="http://localhost:8790/clickjack.html" className="h-[60vh] w-full rounded-lg border border-border" />
+                <iframe title="Clickjacking PoC" src="/clearscope-security/demo/clickjack.html" className="h-[60vh] w-full rounded-lg border border-border" />
               </DialogContent>
             </Dialog>
             <DangerCard id="C12" tag="No rate limiting" title="Unlimited password guesses, no lockout" icon={<Zap className="size-5" />}
               body="40 rapid attempts, zero blocks. On our test account: 30 wrong, then correct → HTTP 200. No CAPTCHA, no Retry-After, no alert. Single IP ≈ 49,177 attempts/day. A botnet multiplies it."
-              fix="rate-limit + lockout + CAPTCHA + generic errors + alerting" href="http://localhost:8790/takeover.html#brute" label="See the 31-attempt chart" />
+              fix="rate-limit + lockout + CAPTCHA + generic errors + alerting" href="/clearscope-security/demo/takeover.html#brute" label="See the 31-attempt chart" />
           </div>
         </div>
       </section>
@@ -316,9 +316,9 @@ export default function App() {
                 ))}
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Button variant="outline" size="sm" className="rounded-full" asChild><a href="http://localhost:8790/takeover.html" target="_blank">Full takeover evidence (C19–C22) <ExternalLink className="size-3.5" /></a></Button>
-                <Button variant="outline" size="sm" className="rounded-full" asChild><a href="http://localhost:8790/" target="_blank">C10 + C12 hub <ExternalLink className="size-3.5" /></a></Button>
-                <Button variant="outline" size="sm" className="rounded-full" asChild><a href="http://localhost:8780/audit.html" target="_blank">22-finding report <ExternalLink className="size-3.5" /></a></Button>
+                <Button variant="outline" size="sm" className="rounded-full" asChild><a href="/clearscope-security/demo/takeover.html" target="_blank">Full takeover evidence (C19–C22) <ExternalLink className="size-3.5" /></a></Button>
+                <Button variant="outline" size="sm" className="rounded-full" asChild><a href="/clearscope-security/demo/" target="_blank">C10 + C12 hub <ExternalLink className="size-3.5" /></a></Button>
+                <Button variant="outline" size="sm" className="rounded-full" asChild><a href="/clearscope-security/audit.html" target="_blank">22-finding report <ExternalLink className="size-3.5" /></a></Button>
               </div>
             </TabsContent>
             <TabsContent value="jwt" className="mt-6"><JwtDemo /></TabsContent>
@@ -427,7 +427,7 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-5">
           <div className="flex flex-wrap justify-between gap-8">
             <div><div className="font-mono font-bold text-foreground">CLEARSCOPE SECURITY</div><p className="mt-1.5 max-w-xs text-muted-foreground">Independent red-team research. Evidence first, harm never. Authorized testing only.</p></div>
-            <div><p className="mb-2 font-mono text-[12px] uppercase tracking-wider text-foreground">Deep dive</p><ul className="space-y-1.5"><li><a className="hover:text-primary transition-colors" href="http://localhost:8780/audit.html" target="_blank">22-finding report</a></li><li><a className="hover:text-primary transition-colors" href="http://localhost:8790/takeover.html" target="_blank">Takeover evidence</a></li><li><a className="hover:text-primary transition-colors" href="http://localhost:8790/" target="_blank">C10 + C12 hub</a></li></ul></div>
+            <div><p className="mb-2 font-mono text-[12px] uppercase tracking-wider text-foreground">Deep dive</p><ul className="space-y-1.5"><li><a className="hover:text-primary transition-colors" href="/clearscope-security/audit.html" target="_blank">22-finding report</a></li><li><a className="hover:text-primary transition-colors" href="/clearscope-security/demo/takeover.html" target="_blank">Takeover evidence</a></li><li><a className="hover:text-primary transition-colors" href="/clearscope-security/demo/" target="_blank">C10 + C12 hub</a></li></ul></div>
           </div>
           <Separator className="my-6 bg-border" />
           <div className="flex flex-wrap justify-between gap-2 font-mono text-[12px] text-muted-foreground"><span>© 2026 ClearScope Security · demo</span><span>shadcn/ui + shadcn charts · bespoke layout</span></div>
