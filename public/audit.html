@@ -564,7 +564,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
     Added after the initial audit: a QA test account was created and taken over end-to-end in about five minutes.
     Registration → decode the activation token → activate without the SMS → login → read the profile.
     No existing customer data was accessed. Full evidence and screenshots:
-    <a href="demo/takeover.html" style="color:var(--cyan)">localhost:8790/takeover.html</a>.
+    <a href="demo/takeover.html" style="color:var(--cyan)">demo/takeover.html</a>.
   </p>
 
   <div class="finding-list">
@@ -831,7 +831,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
     </div>
     <div class="timeline-item high">
       <div class="t-label">11 — Cleanup</div>
-      <div class="t-title">Remove mount-time /logout fetch + localhost fallback</div>
+      <div class="t-title">Remove mount-time /logout fetch + local API fallback</div>
       <div class="t-desc">C4, C19.</div>
     </div>
   </div>
@@ -858,7 +858,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <footer class="footer">
   <p>Fintrage.com.ng Security & UX Audit — 21 Nov 2026<br>
   Evidence: Kimi WebBridge browser automation, axe-core, direct API probing, JS bundle analysis<br>
-  Full report: /tmp/opencode/FINTRAGE-AUDIT-2026-11-21.md</p>
+  Full report: <a href="findings-report.pdf" style="color:var(--accent)">findings-report.pdf</a></p>
 </footer>
 
 <script>
