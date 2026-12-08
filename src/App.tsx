@@ -3,7 +3,7 @@ import {
   Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, XAxis, YAxis,
 } from "recharts"
 import {
-  ArrowUpRight, Check, ChevronRight, Download, ExternalLink, Frame, KeyRound,
+  Check, ChevronRight, Download, ExternalLink, Frame, KeyRound,
   Lock, Search, ShieldCheck, ShieldX, Terminal, Zap, CheckCircle2, FileWarning,
 } from "lucide-react"
 
@@ -85,20 +85,13 @@ export default function App() {
         {/* floating shapes */}
         <div className="pointer-events-none absolute -right-16 top-24 size-72 blob bg-primary/15 blur-2xl anim-float" />
         <div className="pointer-events-none absolute left-[-60px] bottom-10 size-56 blob-2 bg-accent/12 blur-2xl anim-float-rot" />
-        <div className="pointer-events-none absolute right-[18%] bottom-[-50px] size-40 shard bg-primary/20 blur-xl anim-float" />
-        {/* rotating ring */}
-        <svg className="pointer-events-none absolute right-8 top-32 size-64 opacity-[.35] anim-spin-slow hidden lg:block" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="92" stroke="oklch(0.74 0.185 38 / .5)" strokeWidth="1" strokeDasharray="4 10" />
-          <circle cx="100" cy="100" r="70" stroke="oklch(0.72 0.13 200 / .4)" strokeWidth="1" />
-          <circle cx="100" cy="100" r="48" stroke="oklch(0.74 0.185 38 / .5)" strokeWidth="1" strokeDasharray="2 8" />
-        </svg>
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pt-20 pb-24 lg:grid-cols-[1.25fr_.95fr] lg:items-center lg:pt-28 lg:pb-32">
           <div className="anim-rise">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-primary">
               <ShieldCheck className="size-3.5" /> Independent red-team research · 2026
             </div>
-            <h1 className="text-[clamp(2.6rem,6vw,4.8rem)] font-semibold leading-[0.98] tracking-tight">
+            <h1 className="text-[clamp(2.6rem,6vw,4.8rem)] font-medium leading-[0.96] tracking-tight">
               We broke it.<br />
               <span className="grad-text">We'll show you exactly</span><br />
               <span className="text-primary italic">how.</span>
@@ -109,14 +102,14 @@ export default function App() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" className="rounded-full px-6 shadow-lg shadow-primary/20" asChild><a href="#case">See the case study <ChevronRight className="size-4" /></a></Button>
               <Button size="lg" variant="outline" className="rounded-full px-6" asChild><a href="#live">View live evidence</a></Button>
-              <Button size="lg" variant="ghost" className="rounded-full px-6" asChild><a href="#contact">Scope an engagement</a></Button>
+              <Button size="lg" variant="ghost" className="rounded-full px-6" asChild><a href="#download">Download the report</a></Button>
             </div>
           </div>
 
           {/* live terminal — rotated, not a plain square */}
           <div className="relative anim-rise" style={{ animationDelay: ".15s" }}>
             <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/10 blur-xl" />
-            <div className="relative rotate-[-1.5deg] rounded-2xl border border-border bg-[oklch(0.12_0.02_268)] p-5 shadow-2xl">
+            <div className="relative rotate-[-1.5deg] rounded-2xl border border-border bg-[oklch(0.12_0.02_268)] p-4 shadow-2xl">
               <div className="flex items-center gap-1.5">
                 <span className="size-3 rounded-full bg-[#ff5f57]" /><span className="size-3 rounded-full bg-[#febc2e]" /><span className="size-3 rounded-full bg-[#28c840]" />
                 <span className="ml-2 font-mono text-[12px] text-muted-foreground inline-flex items-center gap-1.5"><Terminal className="size-3.5" /> clearscope scan</span>
@@ -127,7 +120,7 @@ export default function App() {
             </div>
             {/* floating stat chip */}
             <div className="absolute -bottom-4 -left-4 rotate-2 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl hover-lift">
-              <div className="text-2xl font-semibold text-primary">49,177</div>
+              <div className="text-2xl font-semibold text-primary">68,501</div>
               <div className="font-mono text-[12px] uppercase tracking-wider text-muted-foreground">attempts / day / IP</div>
             </div>
             <div className="absolute -top-3 -right-3 -rotate-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 shadow-xl hover-lift">
@@ -147,12 +140,12 @@ export default function App() {
       </section>
 
       {/* ================= MANIFESTO ================= */}
-      <section className="relative overflow-hidden border-b border-border/60 bg-[oklch(0.12_0.02_268)] text-foreground py-20">
+      <section className="relative overflow-hidden border-b border-border/60 bg-card text-foreground py-14">
         <div className="absolute inset-0 dot-grid" />
         <div className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-primary via-accent to-primary" />
         <div className="relative mx-auto max-w-4xl px-6" {...reveal}>
           <p className="mb-3 font-mono text-[12px] uppercase tracking-[0.2em] text-primary">Our position</p>
-          <p className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-semibold leading-tight tracking-tight">
+          <p className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-display font-medium leading-tight tracking-tight">
             We are not here to sell you fear. We are here to show you the <span className="text-primary">floor</span> of what an attacker can do — and prove the <span className="text-accent">ceiling</span> with receipts.
           </p>
           <p className="mt-4 max-w-2xl text-muted-foreground">No scare-words. No inflated severities. No "could" without a "here's the output." If we couldn't test something, we say so. If a finding isn't exploitable, we tell you <em>why</em>. You can reproduce everything we claim.</p>
@@ -160,17 +153,17 @@ export default function App() {
       </section>
 
       {/* ================= CAPABILITIES (asymmetric bento) ================= */}
-      <section id="what" className="relative border-b border-border/60 py-20">
+      <section id="what" className="relative border-b border-border/60 py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead kicker="Capabilities" title="What we test" desc="Depth over checklist. We go past the obvious into the logic, the auth chain, and the things that only break when you try to break them." />
 
           {/* asymmetric bento, not a uniform grid */}
-          <div className="mt-10 grid gap-4 md:grid-cols-4 auto-rows-[minmax(150px,auto)] stagger">
+          <div className="mt-8 grid gap-3 md:grid-cols-4 auto-rows-[minmax(150px,auto)] stagger">
             {CAPS.map((c, i) => {
               const span = c.span || "md:col-span-1"
               return (
                 <Card key={i} className={`hover-lift sheen notch border-border/70 bg-card ${span}`}>
-                  <CardContent className="pt-6 h-full flex flex-col">
+                  <CardContent className="pt-2 h-full flex flex-col">
                     <div className={`grid place-items-center rounded-2xl border border-border bg-muted/50 text-primary mb-3 ${c.big ? "size-14" : "size-11"}`}>{c.icon}</div>
                     <CardTitle className="text-base">{c.t}</CardTitle>
                     <CardDescription className="mt-1.5 text-sm leading-relaxed">{c.d}</CardDescription>
@@ -184,12 +177,12 @@ export default function App() {
       </section>
 
       {/* ================= METHOD (horizontal kill chain) ================= */}
-      <section id="method" className="relative border-b border-border/60 bg-muted/20 py-20 overflow-hidden">
+      <section id="method" className="relative border-b border-border/60 bg-muted/20 py-14 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead kicker="Methodology" title="The kill chain, evidence at every stage" desc="Scope first, proof always. We document what we tried, what worked, what didn't, and what we couldn't verify." />
-          <div className="mt-10 flex gap-4 overflow-x-auto pb-4 snap-x">
+          <div className="mt-8 flex gap-3 overflow-x-auto pb-4 snap-x">
             {PHASES.map((p, i) => (
-              <div key={p.title} className="snap-start shrink-0 w-[260px] rounded-2xl border border-border/70 bg-card p-5 hover-lift relative" {...reveal} style={{ animationDelay: `${i*0.05}s` }}>
+              <div key={p.title} className="snap-start shrink-0 w-[260px] rounded-2xl border border-border/70 bg-card p-4 hover-lift relative" {...reveal} style={{ animationDelay: `${i*0.05}s` }}>
                 {/* connector */}
                 {i < PHASES.length - 1 && <div className="absolute top-9 -right-4 hidden h-[2px] w-4 bg-gradient-to-r from-primary to-transparent md:block" />}
                 <div className="grid size-9 place-items-center rounded-xl border border-border bg-muted font-mono text-xs text-primary">{String(i+1).padStart(2,"0")}</div>
@@ -202,12 +195,12 @@ export default function App() {
       </section>
 
       {/* ================= CASE STUDY ================= */}
-      <section id="case" className="relative border-b border-border/60 py-20">
+      <section id="case" className="relative border-b border-border/60 py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead kicker="Case study" title="The Fintrage engagement" desc="Full-stack, bottom-up. Mapped every page, auth flow, and API; ran axe-core; inspected 28 JS chunks; probed CORS/rate-limit/enumeration; then registered a QA account and took it over. 22 findings. Nothing touched that belongs to a real customer." />
 
           {/* big stat row, asymmetric */}
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 stagger">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 stagger">
             <Stat n={FINDINGS.length} label="Findings" accent />
             <Stat n={counts.critical} label="Critical" accent />
             <Stat n={counts.high} label="High" />
@@ -215,7 +208,7 @@ export default function App() {
           </div>
 
           {/* charts */}
-          <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1.1fr]">
+          <div className="mt-8 grid gap-3 lg:grid-cols-[1fr_1.1fr]">
             <Card className="hover-lift border-border/70">
               <CardHeader><CardTitle className="text-sm">Severity distribution</CardTitle><CardDescription>8 critical · 9 high · 5 medium</CardDescription></CardHeader>
               <CardContent>
@@ -239,12 +232,12 @@ export default function App() {
                     { name:"Fix", exposure:0, fix:2 }, { name:"Fine", exposure:10, fix:0 }, { name:"Remediate", exposure:40, fix:0 }, { name:"Fraud", exposure:50, fix:0 }, { name:"Compensate", exposure:500, fix:0 },
                   ]} margin={{ top:8, right:8, bottom:0, left:0 }}>
                     <defs>
-                      <linearGradient id="barOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="oklch(0.8 0.18 45)" /><stop offset="100%" stopColor="oklch(0.66 0.185 38)" /></linearGradient>
-                      <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="oklch(0.8 0.13 200)" /><stop offset="100%" stopColor="oklch(0.66 0.13 200)" /></linearGradient>
+                      <linearGradient id="barOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#B93A2A" /><stop offset="100%" stopColor="#8A1F14" /></linearGradient>
+                      <linearGradient id="barCyan" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#4C86C6" /><stop offset="100%" stopColor="#2B5A92" /></linearGradient>
                     </defs>
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="oklch(0.955 0.012 88 / .1)" />
-                    <XAxis dataKey="name" tickLine={false} axisLine={false} fontSize={11} stroke="oklch(0.66 0.022 268)" />
-                    <YAxis tickLine={false} axisLine={false} fontSize={11} width={44} stroke="oklch(0.66 0.022 268)" />
+                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="rgb(34 30 23 / .10)" />
+                    <XAxis dataKey="name" tickLine={false} axisLine={false} fontSize={11} stroke="#6B6455" />
+                    <YAxis tickLine={false} axisLine={false} fontSize={11} width={44} stroke="#6B6455" />
                     <ChartTooltip content={<ChartTooltipContent />} />
                     <ChartLegend content={<ChartLegendContent />} />
                     <Bar dataKey="exposure" radius={[6,6,0,0]} fill="url(#barOrange)" />
@@ -265,7 +258,7 @@ export default function App() {
           <h3 className="text-2xl font-semibold tracking-tight">Show your client these two</h3>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Everything else is important. These two turn a bad Tuesday into a headline. Both are fixable in a day.</p>
 
-          <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_.9fr]">
+          <div className="mt-6 grid gap-3 lg:grid-cols-[1.1fr_.9fr]">
             <DangerCard id="C10" tag="Clickjacking" title="Your login can be wrapped in a transparent iframe" icon={<Frame className="size-5" />}
               body="No X-Frame-Options, no CSP frame-ancestors. We loaded the real site inside an attacker page at 6% opacity. A fake 'claim your bonus' button sits on top of your real Login. The user types into your real form — and never knows."
               fix="X-Frame-Options: DENY + CSP frame-ancestors 'none'" href="/clearscope-security/demo/clickjack.html" label="Open live PoC" />
@@ -273,24 +266,24 @@ export default function App() {
             {/* live sandbox in a shadcn Dialog */}
             <Dialog>
               <DialogTrigger asChild><Button variant="outline" size="sm" className="rounded-full w-full sm:w-auto mt-1">Open live sandbox</Button></DialogTrigger>
-              <DialogContent className="max-w-3xl bg-card border-border">
-                <DialogHeader><DialogTitle>Clickjacking sandbox</DialogTitle><DialogDescription>The real site framed inside an attacker page.</DialogDescription></DialogHeader>
-                <iframe title="Clickjacking PoC" src="/clearscope-security/demo/clickjack.html" className="h-[60vh] w-full rounded-lg border border-border" />
+              <DialogContent className="flex h-[90vh] w-[96vw] max-w-[1200px] flex-col gap-2 border-border bg-card p-3 sm:p-4">
+                <DialogHeader className="gap-0.5 pr-10"><DialogTitle className="text-sm">Clickjacking sandbox</DialogTitle><DialogDescription className="text-xs">The real site framed inside an attacker page.</DialogDescription></DialogHeader>
+                <iframe title="Clickjacking PoC" src="/clearscope-security/demo/clickjack.html" className="min-h-0 w-full flex-1 rounded-lg border border-border" />
               </DialogContent>
             </Dialog>
             <DangerCard id="C12" tag="No rate limiting" title="Unlimited password guesses, no lockout" icon={<Zap className="size-5" />}
-              body="40 rapid attempts, zero blocks. On our test account: 30 wrong, then correct → HTTP 200. No CAPTCHA, no Retry-After, no alert. Single IP ≈ 49,177 attempts/day. A botnet multiplies it."
+              body="40 rapid attempts, zero blocks. On our test account: 30 wrong, then correct → HTTP 200. No CAPTCHA, no Retry-After, no alert. Single IP ≈ 68,501 attempts/day. A botnet multiplies it."
               fix="rate-limit + lockout + CAPTCHA + generic errors + alerting" href="/clearscope-security/demo/takeover.html#brute" label="See the 31-attempt chart" />
           </div>
         </div>
       </section>
 
       {/* ================= LIVE ================= */}
-      <section id="live" className="relative border-b border-border/60 bg-muted/20 py-20">
+      <section id="live" className="relative border-b border-border/60 bg-muted/20 py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead kicker="Live evidence" title="Walk the chain yourself" desc="Reconstructed from real production responses. No real customer data. Then try the interactive proofs." />
 
-          <Tabs defaultValue="chain" className="mt-10">
+          <Tabs defaultValue="chain" className="mt-8">
             <TabsList className="flex-wrap rounded-full bg-card border border-border p-1 h-auto">
               <TabsTrigger value="chain" className="rounded-full">Account-takeover chain</TabsTrigger>
               <TabsTrigger value="jwt" className="rounded-full">JWT decoder (C19)</TabsTrigger>
@@ -306,7 +299,7 @@ export default function App() {
                   { n:"4", t:"Log in", s:"200", body:'POST /api/v1/login\nHTTP 200 Set-Cookie: access_token=eyJ…; HttpOnly; Secure; SameSite=Lax' },
                   { n:"5", t:"Read the profile", s:"C20", body:'GET /api/v1/me\n{ "user": { "bvn": "00000000000", "password": "$2a$10$QOQ/lPwm.TFt0Uahedq1je…", "role": "applicant", "idCard": { "url": "https://res.cloudinary.com/…png" } } }' },
                 ].map(step => (
-                  <div key={step.n} className="grid grid-cols-[56px_1fr] gap-3 border-b border-border/60 p-5 last:border-b-0 hover:bg-muted/30 transition-colors">
+                  <div key={step.n} className="grid grid-cols-[56px_1fr] gap-3 border-b border-border/60 p-4 last:border-b-0 hover:bg-muted/30 transition-colors">
                     <div className="grid size-11 place-items-center rounded-xl border border-border bg-muted font-mono text-sm font-bold text-primary">{step.n}</div>
                     <div>
                       <div className="flex items-center gap-2"><h4 className="text-sm font-semibold">{step.t}</h4><Badge variant="secondary" className="font-mono text-[12px]">{step.s}</Badge></div>
@@ -319,6 +312,7 @@ export default function App() {
                 <Button variant="outline" size="sm" className="rounded-full" asChild><a href="/clearscope-security/demo/takeover.html" target="_blank">Full takeover evidence (C19–C22) <ExternalLink className="size-3.5" /></a></Button>
                 <Button variant="outline" size="sm" className="rounded-full" asChild><a href="/clearscope-security/demo/" target="_blank">C10 + C12 hub <ExternalLink className="size-3.5" /></a></Button>
                 <Button variant="outline" size="sm" className="rounded-full" asChild><a href="/clearscope-security/audit.html" target="_blank">22-finding report <ExternalLink className="size-3.5" /></a></Button>
+                <Button variant="outline" size="sm" className="rounded-full" asChild><a href="/clearscope-security/lab.html" target="_blank">Local red-team lab <ExternalLink className="size-3.5" /></a></Button>
               </div>
             </TabsContent>
             <TabsContent value="jwt" className="mt-6"><JwtDemo /></TabsContent>
@@ -328,11 +322,11 @@ export default function App() {
       </section>
 
       {/* ================= LEGAL ================= */}
-      <section id="legal" className="relative border-b border-border/60 py-20">
+      <section id="legal" className="relative border-b border-border/60 py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead kicker="If it's reported legally" title="What this can cost — and who pays" desc="The fine is the smallest number on the page. The tail risks aren't. Statutory basis below; estimates with assumptions stated, not legal advice." />
 
-          <div className="mt-8 grid gap-4 md:grid-cols-[1.2fr_.8fr]">
+          <div className="mt-8 grid gap-3 md:grid-cols-[1.2fr_.8fr]">
             <Card className="hover-lift border-border/70"><CardHeader><CardTitle className="text-base">Nigeria Data Protection Act 2023</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">Controller of major importance: the <span className="text-foreground font-medium">higher of ₦10,000,000 or 2% of annual gross revenue</span>. Others: higher of ₦2m or 2%. Plus remediation orders, audit costs, and <span className="text-foreground font-medium">compensation to data subjects</span>. Criminal offences; directors personally liable where committed with their consent/connivance.</CardContent></Card>
             <Card className="hover-lift border-border/70 bg-primary/5 border-primary/20"><CardHeader><CardTitle className="text-base">Lagos money-lending licence</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">A lender operating without/outside licence faces fines, prosecution, and <span className="text-foreground font-medium">loss of the licence</span> — for a lender, existential. FCCPC can also enforce consumer-protection rules and delist products.</CardContent></Card>
           </div>
@@ -348,26 +342,26 @@ export default function App() {
             </Table>
           </CardContent></Card>
 
-          <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-100">
+          <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
             <p><span className="font-semibold">Worked example (10,000 records, ~₦200m revenue):</span> Low ~₦150m · Likely ~₦1.1bn (dominated by compensation) · Severe ₦5bn+ plus licence risk. The fine is capped; <span className="font-semibold">10,000 people claiming for a leaked BVN + ID is not.</span></p>
           </div>
 
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
             <Card className="hover-lift border-border/70"><CardHeader><CardTitle className="text-base">The company</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">Fine + investigation + compensation + remediation + fraud + lost business. A documented audit shared in writing turns "we didn't know" into <span className="text-foreground font-medium">"knew or ought to have known"</span> — feeding punitive awards.</CardContent></Card>
             <Card className="hover-lift border-border/70"><CardHeader><CardTitle className="text-base">The developer</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground"><span className="text-foreground font-medium">Employee:</span> company carries regulatory liability; dismissal + career. <span className="text-foreground font-medium">Contractor:</span> breach + negligence, capped only if contract caps. <span className="text-foreground font-medium">Director:</span> personal NDPA liability. Criminal prosecution of devs is rare; defence + contract claim + reputation is not.</CardContent></Card>
           </div>
 
-          <Card className="mt-4 border-emerald-500/30 bg-emerald-500/5"><CardContent className="pt-6 text-sm"><span className="font-semibold text-emerald-400">The asymmetry.</span> Fix everything: <span className="font-semibold">~1–2 days of work</span>. Do nothing and get reported: <span className="font-semibold text-primary">₦150m–₦5bn+</span>, plus licence risk. <span className="text-muted-foreground">Not legal advice — get Nigerian counsel.</span></CardContent></Card>
+          <Card className="mt-4 border-emerald-500/30 bg-emerald-500/5"><CardContent className="pt-2 text-sm"><span className="font-semibold text-emerald-400">The asymmetry.</span> Fix everything: <span className="font-semibold">~1–2 days of work</span>. Do nothing and get reported: <span className="font-semibold text-primary">₦150m–₦5bn+</span>, plus licence risk. <span className="text-muted-foreground">Not legal advice — get Nigerian counsel.</span></CardContent></Card>
         </div>
       </section>
 
       {/* ================= FIX ================= */}
-      <section id="fix" className="relative border-b border-border/60 bg-muted/20 py-20">
+      <section id="fix" className="relative border-b border-border/60 bg-muted/20 py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead kicker="Remediation" title="Fix order — what to do Monday" desc="Ordered by risk reduction per hour spent. Ship the top four before launch; the rest this sprint." />
 
           {/* staggered timeline, not a plain list */}
-          <div className="mt-10 relative">
+          <div className="mt-8 relative">
             <div className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-primary via-accent to-border" />
             <div className="grid gap-0 sm:grid-cols-2 lg:grid-cols-3">
               {TIMELINE.map((t, i) => (
@@ -387,47 +381,42 @@ export default function App() {
       </section>
 
       {/* ================= ETHICS ================= */}
-      <section id="ethics" className="relative border-b border-border/60 py-20">
+      <section id="ethics" className="relative border-b border-border/60 py-14">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead kicker="How we operate" title="Ethics & scope, plainly" desc="The output of a good test is trust. Here's the part most vendors hide." />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 stagger">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 stagger">
             {ETHICS.map(([t,d],i) => (
-              <Card key={i} className="hover-lift border-border/70 bg-card"><CardContent className="pt-6"><span className="mb-2 inline-block rounded-md bg-primary/10 px-2 py-1 font-mono text-[12px] uppercase tracking-wider text-primary">{t}</span><p className="text-sm text-muted-foreground">{d}</p></CardContent></Card>
+              <Card key={i} className="hover-lift border-border/70 bg-card"><CardContent className="pt-2"><span className="mb-2 inline-block rounded-md bg-primary/10 px-2 py-1 font-mono text-[12px] uppercase tracking-wider text-primary">{t}</span><p className="text-sm text-muted-foreground">{d}</p></CardContent></Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================= CONTACT ================= */}
-      <section id="contact" className="relative overflow-hidden py-20">
+      {/* ================= DOWNLOAD ================= */}
+      <section id="download" className="relative overflow-hidden py-14">
         <div className="absolute inset-0 line-grid" />
         <div className="absolute inset-0" style={{ background:"radial-gradient(700px 400px at 80% 10%, oklch(0.74 0.185 38 / .12), transparent 60%)" }} />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[1fr_1.1fr]">
+        <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 md:flex-row md:items-center md:justify-between">
           <div {...reveal}>
-            <p className="mb-2 font-mono text-[12px] uppercase tracking-[0.18em] text-primary">Scope an engagement</p>
-            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Tell us what to break</h2>
-            <p className="mt-3 max-w-md text-muted-foreground">A web app, an API, a mobile flow, a full red team. We'll scope it, get written authorization, and come back with receipts and a fix order.</p>
-            <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
-              {["Fixed scope + timeline, no hourly surprise","Evidence-first report, reproducible steps","Remediation support + retest","We work on your authorized test environment"].map((x,i) => (
-                <li key={i} className="flex items-center gap-2.5"><span className="grid size-5 place-items-center rounded-full bg-primary/15 text-primary"><ChevronRight className="size-3" /></span>{x}</li>
-              ))}
-            </ul>
+            <p className="mb-2 font-mono text-[12px] uppercase tracking-[0.18em] text-primary">Take it with you</p>
+            <h2 className="text-3xl font-medium tracking-tight md:text-4xl">The complete findings, as a PDF</h2>
+            <p className="mt-3 max-w-md text-muted-foreground">All 22 findings with the evidence, the impact and the fix - print-ready, 8 pages. Same content as the online report, minus the clicking.</p>
           </div>
-          <Card className="border-border/70 bg-card/80 backdrop-blur" {...reveal}>
-            <CardHeader><CardTitle>Send us the brief</CardTitle><CardDescription>Authorization required. Don't include secrets in the form.</CardDescription></CardHeader>
-            <CardContent><ContactForm /></CardContent>
-          </Card>
+          <div className="flex flex-wrap gap-3" {...reveal}>
+            <Button size="lg" className="rounded-full px-6" asChild><a href="/clearscope-security/findings-report.pdf" download>Download PDF <Download className="size-4" /></a></Button>
+            <Button size="lg" variant="outline" className="rounded-full px-6" asChild><a href="/clearscope-security/audit.html" target="_blank">Read online <ExternalLink className="size-4" /></a></Button>
+          </div>
         </div>
       </section>
 
       </main>
 
       {/* ================= FOOTER ================= */}
-      <footer className="relative border-t border-border/60 bg-[oklch(0.12_0.02_268)] py-12 text-sm text-muted-foreground">
+      <footer className="relative border-t border-border/60 bg-card py-12 text-sm text-muted-foreground">
         <div className="mx-auto max-w-7xl px-5">
           <div className="flex flex-wrap justify-between gap-8">
             <div><div className="font-mono font-bold text-foreground">CLEARSCOPE SECURITY</div><p className="mt-1.5 max-w-xs text-muted-foreground">Independent red-team research. Evidence first, harm never. Authorized testing only.</p></div>
-            <div><p className="mb-2 font-mono text-[12px] uppercase tracking-wider text-foreground">Deep dive</p><ul className="space-y-1.5"><li><a className="hover:text-primary transition-colors" href="/clearscope-security/audit.html" target="_blank">22-finding report</a></li><li><a className="hover:text-primary transition-colors" href="/clearscope-security/demo/takeover.html" target="_blank">Takeover evidence</a></li><li><a className="hover:text-primary transition-colors" href="/clearscope-security/demo/" target="_blank">C10 + C12 hub</a></li></ul></div>
+            <div><p className="mb-2 font-mono text-[12px] uppercase tracking-wider text-foreground">Deep dive</p><ul className="space-y-1.5"><li><a className="hover:text-primary transition-colors" href="/clearscope-security/audit.html" target="_blank">22-finding report</a></li><li><a className="hover:text-primary transition-colors" href="/clearscope-security/demo/takeover.html" target="_blank">Takeover evidence</a></li><li><a className="hover:text-primary transition-colors" href="/clearscope-security/demo/" target="_blank">C10 + C12 hub</a></li><li><a className="hover:text-primary transition-colors" href="/clearscope-security/lab.html" target="_blank">Local red-team lab</a></li></ul></div>
           </div>
           <Separator className="my-6 bg-border" />
           <div className="flex flex-wrap justify-between gap-2 font-mono text-[12px] text-muted-foreground"><span>© 2026 ClearScope Security · demo</span><span>shadcn/ui + shadcn charts · bespoke layout</span></div>
@@ -465,7 +454,7 @@ function SectionHead({ kicker, title, desc }: { kicker: string; title: string; d
   return (
     <div {...reveal} className="max-w-3xl">
       <p className="mb-2 inline-flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.18em] text-primary"><span className="section-mark" />{kicker}</p>
-      <h2 className="text-[clamp(1.8rem,3.2vw,2.7rem)] font-semibold tracking-tight">{title}</h2>
+      <h2 className="text-[clamp(1.8rem,3.2vw,2.7rem)] font-medium tracking-tight">{title}</h2>
       <p className="mt-2 text-muted-foreground leading-relaxed">{desc}</p>
     </div>
   )
@@ -475,8 +464,8 @@ function Stat({ n, label, accent }: { n: number; label: string; accent?: boolean
   return (
     <Card className="hover-lift border-border/70 bg-card relative overflow-hidden">
       {accent && <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary to-accent" />}
-      <CardContent className="pt-7 text-center">
-        <div className={`text-5xl font-semibold tracking-tight ${accent ? "text-primary" : ""}`}>{n}</div>
+      <CardContent className="pt-3 text-center">
+        <div className={`font-display text-5xl font-medium tracking-tight ${accent ? "text-primary" : ""}`}>{n}</div>
         <div className="mt-1.5 font-mono text-[12px] uppercase tracking-wider text-muted-foreground">{label}</div>
       </CardContent>
     </Card>
@@ -524,7 +513,7 @@ function FindingsExplorer({ counts }: { counts: Record<Sev, number> }) {
       {/* numbered editorial wall */}
       <div className="grid gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 md:grid-cols-2">
         {list.length ? list.map(f => (
-          <article key={f.id} className="group relative grid gap-3 bg-card p-5 transition-colors hover:bg-muted/30 sm:grid-cols-[1fr_auto]">
+          <article key={f.id} className="group relative grid gap-3 bg-card p-4 transition-colors hover:bg-muted/30 sm:grid-cols-[1fr_auto]">
               <div className="min-w-0">
                 {/* header row — confirmed tag stays inside, never collides with numeral */}
                 <div className="flex flex-wrap items-center gap-2">
@@ -584,9 +573,9 @@ function BruteSim() {
       <CardHeader><CardTitle className="text-base">Brute-force simulator — C12</CardTitle><CardDescription>Same 500 guesses, two backends. One counts nothing. The other slows, then locks.</CardDescription></CardHeader>
       <CardContent className="space-y-4">
         <div className="flex gap-2"><Button size="sm" className="rounded-full" onClick={start} disabled={run}>Run 500 attempts</Button><Button size="sm" variant="outline" className="rounded-full" onClick={reset}>Reset</Button></div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-border/70 bg-muted/30 p-5"><p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">No rate limiting</p><p className="text-4xl font-semibold tracking-tight text-primary">{v}</p><p className="text-xs text-muted-foreground">attempts processed</p><Progress value={v/TOTAL*100} className="mt-3 h-2" /><p className="mt-2 font-mono text-xs text-primary">{TOTAL-v} blocked</p></div>
-          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-5"><p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">Rate-limited + lockout</p><p className="text-4xl font-semibold tracking-tight text-emerald-400">{p}</p><p className="text-xs text-muted-foreground">attempts processed</p><Progress value={p/TOTAL*100} className="mt-3 h-2" /><p className="mt-2 font-mono text-xs text-emerald-400">{pBlocked} blocked</p></div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-border/70 bg-muted/30 p-4"><p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">No rate limiting</p><p className="text-4xl font-semibold tracking-tight text-primary">{v}</p><p className="text-xs text-muted-foreground">attempts processed</p><Progress value={v/TOTAL*100} className="mt-3 h-2" /><p className="mt-2 font-mono text-xs text-primary">{TOTAL-v} blocked</p></div>
+          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4"><p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">Rate-limited + lockout</p><p className="text-4xl font-semibold tracking-tight text-emerald-400">{p}</p><p className="text-xs text-muted-foreground">attempts processed</p><Progress value={p/TOTAL*100} className="mt-3 h-2" /><p className="mt-2 font-mono text-xs text-emerald-400">{pBlocked} blocked</p></div>
         </div>
       </CardContent>
     </Card>
@@ -620,23 +609,6 @@ function Checklist() {
   )
 }
 
-/* ================= contact ================= */
-function ContactForm() {
-  const [status, setStatus] = useState("")
-  function submit(e: React.FormEvent<HTMLFormElement>) { e.preventDefault(); const f = new FormData(e.currentTarget); const name=String(f.get("name")||"").trim(); const email=String(f.get("email")||"").trim(); if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ setStatus("Add a name and a valid email."); return } setStatus(`Thanks, ${name}. Brief noted (demo form — no backend). We'd reply to ${email}.`); e.currentTarget.reset() }
-  return (
-    <form onSubmit={submit} className="space-y-3">
-      <div><Label className="text-xs">Name</Label><Input name="name" required placeholder="Jane Founder" className="mt-1.5 rounded-xl bg-muted/40" /></div>
-      <div><Label className="text-xs">Company</Label><Input name="company" placeholder="Your company" className="mt-1.5 rounded-xl bg-muted/40" /></div>
-      <div><Label className="text-xs">Email</Label><Input type="email" name="email" required placeholder="you@company.com" className="mt-1.5 rounded-xl bg-muted/40" /></div>
-      <div><Label className="text-xs">What should we test?</Label><Textarea name="scope" rows={3} placeholder="Web app / API / auth / clickjacking…" className="mt-1.5 rounded-xl bg-muted/40" /></div>
-      <Button type="submit" className="w-full rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/20 hover:opacity-90"><ArrowUpRight className="size-4" /> Send brief</Button>
-      <p className="min-h-[1.2em] text-xs text-emerald-400" aria-live="polite">{status}</p>
-      <p className="flex items-center gap-1.5 text-[12px] text-muted-foreground"><ShieldCheck className="size-3.5" /> Authorization required. We test only what you own.</p>
-    </form>
-  )
-}
-
 /* ================= left "line-stack" sidebar nav ================= */
 function SideNav() {
   const [open, setOpen] = useState(false)
@@ -666,7 +638,7 @@ function SideNav() {
         <span className={`block h-0.5 w-5 bg-foreground transition ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
       </button>
 
-      {open && <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" onClick={() => setOpen(false)} />}
+      {open && <div className="fixed inset-0 z-40 bg-foreground/40 lg:hidden" onClick={() => setOpen(false)} />}
 
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-border/70 bg-[oklch(0.12_0.02_268)] transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)] ${open ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         {/* brand */}
@@ -706,7 +678,7 @@ function SideNav() {
         {/* foot */}
         <div className="border-t border-border/70 p-4">
           <Button className="w-full rounded-lg" asChild>
-            <a href="#contact" onClick={() => setOpen(false)}>Scope engagement <ChevronRight className="size-4" /></a>
+            <a href="#download" onClick={() => setOpen(false)}>Download report <Download className="size-4" /></a>
           </Button>
           <p className="mt-3 flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground"><ShieldCheck className="size-3.5" /> Authorized testing only</p>
         </div>

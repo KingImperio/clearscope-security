@@ -93,7 +93,7 @@
 .rule { height:1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
 
 /* custom selection */
-::selection { background: oklch(0.74 0.185 38 / .35); color: var(--cw-paper); }
+::selection { background: rgb(165 43 30 / .18); color: var(--cw-ink); }
 
 /* focus */
 :focus-visible { outline: 2px solid var(--cw-orange); outline-offset: 2px; border-radius: 4px; }
@@ -104,7 +104,7 @@
 ::-webkit-scrollbar-thumb:hover { background: var(--cw-orange); }
 
 /* ============ readability / contrast ============ */
-:root { color-scheme: dark; --cw-muted-strong: oklch(0.80 0.018 268); }
+:root { color-scheme: light; --cw-muted-strong: #6B6455; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   font-size: 17px;
@@ -119,9 +119,9 @@ body {
   background-color: var(--background);
 }
 /* stronger secondary text contrast */
-.text-muted-foreground, [class*="text-muted-foreground"] { color: oklch(0.80 0.018 268) !important; }
+.text-muted-foreground, [class*="text-muted-foreground"] { color: #6B6455 !important; }
 /* don't let opacity variants wash text out */
-[class*="text-muted-foreground/"], [class*="text-foreground/"], [class*="opacity-"] [class*="text-muted"] { color: oklch(0.80 0.018 268) !important; opacity: 1 !important; }
+[class*="text-muted-foreground/"], [class*="text-foreground/"], [class*="opacity-"] [class*="text-muted"] { color: #6B6455 !important; opacity: 1 !important; }
 /* comfortable reading measure + sizes */
 p, li { font-size: 1rem; }
 code, kbd, samp, pre { font-size: 0.9em; }
@@ -132,7 +132,7 @@ h1,h2,h3,h4 { letter-spacing: -0.02em; }
 /* primary text full strength */
 .text-primary { color: var(--primary) !important; }
 /* cards sit clearly on bg */
-.bg-card { border-color: oklch(0.30 0.02 268) !important; }
+.bg-card { border-color: #D5CCB8 !important; }
 
 /* ============ ethical motion + contrast ============ */
 @media (prefers-reduced-motion: reduce) {
@@ -149,7 +149,72 @@ h1,h2,h3,h4 { letter-spacing: -0.02em; }
   .hover-lift, .hover-glow, .sheen::after { transition: none !important; }
 }
 @media (prefers-contrast: more) {
-  :root { --muted-foreground: oklch(0.92 0.01 88); --border: oklch(0.5 0.02 268); --muted: oklch(0.30 0.02 268); }
-  .text-muted-foreground, [class*="text-muted-foreground"] { color: oklch(0.92 0.01 88) !important; }
-  .bg-card, [class*="bg-card"] { border-color: oklch(0.5 0.02 268) !important; }
+  :root { --muted-foreground: #4A4438; --border: #B4A98F; --muted: #DDD5C2; }
+  .text-muted-foreground, [class*="text-muted-foreground"] { color: #4A4438 !important; }
+  .bg-card, [class*="bg-card"] { border-color: #B4A98F !important; }
 }
+
+/* ============ refinement pass ============ */
+/* One voice for display, one for the interface. */
+h1, h2, h3 { font-family: var(--font-display); font-weight: 430; }
+h1 { line-height: .96; }
+h2 { line-height: 1.02; }
+
+/* The accent stays flat: a gradient headline is decoration, not emphasis. */
+.grad-text {
+  background: none; -webkit-background-clip: initial; background-clip: initial;
+  -webkit-text-fill-color: currentColor; color: var(--cw-orange); animation: none;
+}
+
+/* Hover is feedback, not theatre: a border cue, no lift, no glow, no sheen. */
+.hover-lift { transition: border-color .25s var(--ease), background-color .25s var(--ease); }
+.hover-lift:hover { transform: none; box-shadow: none; border-color: oklch(0.74 0.185 38 / .55); }
+.sheen::after { display: none; }
+
+/* A quiet rule marks a section; the rotated diamond on every eyebrow was noise. */
+.section-mark { width: 1.25rem; height: 1px; border-radius: 0; transform: none; vertical-align: middle; }
+
+/* Backdrops recede. */
+.dot-grid, .line-grid { opacity: .55; }
+
+/* The marquee is ambient: slower, and it stops for anyone who asked motion to stop. */
+.marquee-track { animation-duration: 60s; opacity: .8; }
+
+/* ============ second pass: typographic discipline ============ */
+/* Mono is for content (hashes, routes, logs) - not a costume for labels.
+   Eyebrow paragraphs keep their size but drop the ALL-CAPS tracking. */
+p.font-mono.uppercase { text-transform: none; letter-spacing: .03em; }
+
+/* Headlines break evenly; body text avoids orphans. */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Long-form measures stay readable on wide screens. */
+.prose p, .prose li { max-width: 72ch; }
+
+/* One entrance moment (the hero), not a fade-up reveal on every section. */
+[data-reveal="1"], [data-reveal="1"]:not(.in) { opacity: 1; transform: none; transition: none; }
+
+/* ============ paper & vermilion: light-theme corrections ============ */
+/* Ink panels stay dark on purpose; their contents get their own light text. */
+[class*="bg-[oklch(0.12"] { background-color: #2B1210 !important; color: #F1EAD9; }
+[class*="bg-[oklch(0.12"] .text-muted-foreground,
+[class*="bg-[oklch(0.12"] [class*="text-muted-foreground"] { color: #B9AE97 !important; }
+[class*="bg-[oklch(0.12"] [class*="text-emerald-"] { color: #7FD3A8 !important; }
+[class*="bg-[oklch(0.12"] [class*="text-amber-"] { color: #E8C170 !important; }
+[class*="bg-[oklch(0.12"] .text-primary { color: #E0895A !important; }
+
+/* Status text on paper needs the darker steps of its hue. */
+[class*="text-emerald-"] { color: #2F6B4F !important; }
+[class*="text-amber-"] { color: #6B4E00 !important; }
+
+/* Backdrops drawn for a dark ground are nearly invisible on paper. */
+.dot-grid { background-image: radial-gradient(rgb(34 30 23 / .10) 1px, transparent 1px); }
+.line-grid { background-image: linear-gradient(rgb(34 30 23 / .07) 1px, transparent 1px), linear-gradient(90deg, rgb(34 30 23 / .07) 1px, transparent 1px); }
+
+/* Chart SVG carries its own fills; the cascade never reaches them otherwise. */
+.recharts-wrapper text { fill: #6B6455; }
+.recharts-cartesian-grid line { stroke: rgb(34 30 23 / .10); }
+
+
+

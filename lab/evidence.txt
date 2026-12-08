@@ -1,0 +1,62 @@
+Target: http://127.0.0.1:8791  (local lab)
+QA account: +2349096753843 / qa-lab-1796753843@example.com
+
+=== 1. Register (weak password accepted) ===
+HTTP 201  activationToken=eyJhbGciOiAiSFMyNTYiLCAidHlwIjogIkpXVCJ9…
+
+=== 2. Decode activation JWT (C19) ===
+{
+  "user": {
+    "bvn": "00000000000",
+    "password": "Fintrage2024!"
+  },
+  "activationCode": "8968",
+  "iat": 1796753843
+}
+
+=== 3. Activate with leaked code (no SMS) ===
+HTTP 201  {"success": true, "message": "Account activated"}
+
+=== 3b. Signup vs activation policy mismatch (C22) ===
+register HTTP 201 -> activate HTTP 400: {"success": false, "message": "Password must contain at least one special character"}
+
+=== 4. Brute force (C12) ===
+30 wrong attempts -> blocked: 0
+correct password after 30 tries -> HTTP 200 in 0.04s  (no CAPTCHA, no lockout, no Retry-After)
+
+=== 5. GET /me (C20) ===
+{
+  "email": "qa-lab-1796753843@example.com",
+  "bvn": "00000000000",
+  "password": "$pbkdf2-sha256$f5cc585dbb676a75$c3\u2026",
+  "role": "applicant",
+  "idCard": null
+}
+
+=== 6. KYC document exposure (C21) ===
+upload HTTP 201 -> http://127.0.0.1:8791/uploads/documents/1796753843.png
+unauthenticated GET -> HTTP 200, 72 bytes, Cache-Control: public, max-age=2592000, immutable
+/me now returns idCard: {'url': 'http://127.0.0.1:8791/uploads/documents/1796753843.png'}
+
+=== 7. Account enumeration (C2) ===
+re-register existing phone -> HTTP 409
+forgot-password existing -> HTTP 200 {"success": true, "message": "Reset code sent"}
+forgot-password unknown  -> HTTP 404 {"success": false, "message": "No account found for that phone/email"}
+
+=== 8. Missing security headers (C10) ===
+GET / -> HTTP 200
+missing: X-Frame-Options, Content-Security-Policy, X-Content-Type-Options, Referrer-Policy
+page can be framed: clickjacking possible
+
+=== 9. CORS advertises every method (C11) ===
+OPTIONS /login -> HTTP 204
+Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
+
+=== 10. Route echo on 404 (C13) ===
+HTTP 404  {"message": "Route /api/v1/nonexistent not found"}
+
+============================
+CONFIRMED ON THE LAB: C2 C10 C11 C12 C13 C19 C20 C21 C22
+(Also present by design: C3 unbranded 404, C5 client-rendered shell.)
+No real customer data was touched; everything ran against localhost.
+============================

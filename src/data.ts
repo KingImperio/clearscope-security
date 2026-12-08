@@ -26,7 +26,7 @@ export const FINDINGS: Finding[] = [
   { id: "C22", sev: "high", area: "Validation", title: "Signup accepts passwords activation rejects", ev: 'register Fintrage2024 → 201; activate → 400 "must contain … one special character"; account created, never activatable', impact: "Stranded users; support load; false sense of validation.", fix: "Validate once server-side at signup; same rule everywhere.", confirmed: true },
 ]
 
-export const SEV_COLORS: Record<Sev, string> = { critical: "var(--cw-orange)", high: "oklch(0.8 0.15 85)", medium: "var(--cw-cyan)", low: "oklch(0.66 0.022 268)" }
+export const SEV_COLORS: Record<Sev, string> = { critical: "#A52B1E", high: "#8F6B02", medium: "#3D73B6", low: "#6B6455" }
 
 export const PHASES = [
   { title: "Recon & OSINT", detail: "Map the org, tech stack, exposed endpoints, JS bundles for secrets/endpoints, subdomains, anything leaked. No touching anything yet." },
@@ -72,4 +72,4 @@ export const CHECKLIST = [
   "Login + API monitoring + alerting on bursts",
 ]
 
-export const CHART_COLORS = ["var(--cw-orange)", "var(--cw-cyan)", "var(--cw-green)", "oklch(0.8 0.15 85)", "oklch(0.72 0.18 300)"]
+export const CHART_COLORS = ["#A52B1E", "#3D73B6", "#4F7F63", "#8F6B02", "#7A3E6B"]

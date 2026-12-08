@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local red-team lab - ClearScope Security</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0f1a;--card:#111827;--border:#243044;--fg:#e8eaf0;--muted:#9aa4b8;--orange:#f97316;--cyan:#22d3ee;--green:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:56px 24px 80px}
+a{color:var(--cyan)}
+.kicker{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:1.3rem;margin:40px 0 10px}
+p{color:var(--muted);max-width:72ch}
+.lead{font-size:1.15rem;color:var(--fg)}
+.badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:4px 12px;margin:0 6px 6px 0;font:600 12px ui-monospace,monospace;color:var(--muted)}
+.badge.ok{color:var(--green);border-color:#175c43}
+pre{background:#0d1322;border:1px solid var(--border);border-radius:14px;padding:18px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,monospace;color:#cfd6e4}
+code{font-family:ui-monospace,monospace;background:#182033;border-radius:6px;padding:1px 6px;font-size:.9em;color:var(--orange)}
+.callout{border:1px solid #6b3d12;background:#2a1a08;border-radius:14px;padding:16px 18px;margin:22px 0}
+.callout strong{color:var(--orange)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+td:first-child{color:var(--orange);font-family:ui-monospace,monospace;white-space:nowrap}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">ClearScope Security · reproducible evidence</p>
+<h1>The local red-team lab</h1>
+<p class="lead">A deliberately vulnerable replica of the Fintrage findings, so the whole chain can be reproduced on <code>localhost</code> - no real target, no real customer data.</p>
+<span class="badge ok">no external network calls</span><span class="badge ok">fake data only</span><span class="badge">binds 127.0.0.1</span>
+
+<div class="callout">
+<strong>Why a replica?</strong> Active testing belongs on systems you control. The lab mirrors the same classes of weakness (C2, C10-C13, C19-C22), so the demonstration is real exploitation - just against a sandbox.
+</div>
+
+<h2>Run it</h2>
+<pre># terminal 1
+python3 lab/server.py          # http://127.0.0.1:8791
+
+# terminal 2
+python3 lab/attack_chain.py</pre>
+
+<h2>What the chain does</h2>
+<table>
+<tr><th>Step</th><th>Finding</th></tr>
+<tr><td>C19</td><td>Decode the activation JWT - it carries the plaintext password and activation code; activate without receiving an SMS.</td></tr>
+<tr><td>C22</td><td>Signup accepts a password that activation later rejects - the account exists but can never be activated.</td></tr>
+<tr><td>C12</td><td>30 wrong logins, then the correct one: nothing is blocked, no CAPTCHA, no lockout, no <code>Retry-After</code>.</td></tr>
+<tr><td>C20</td><td><code>GET /me</code> returns the password hash, BVN and the ID-document URL.</td></tr>
+<tr><td>C21</td><td>The uploaded KYC document is readable with no authentication and cached publicly for 30 days.</td></tr>
+<tr><td>C2</td><td>Registration and forgot-password both reveal whether an account exists.</td></tr>
+<tr><td>C10</td><td>No <code>X-Frame-Options</code>, CSP, <code>nosniff</code> or <code>Referrer-Policy</code> - the page can be framed.</td></tr>
+<tr><td>C11</td><td>CORS advertises every method.</td></tr>
+<tr><td>C13</td><td>The 404 echoes the requested route.</td></tr>
+</table>
+
+<h2>Sample output</h2>
+<pre>=== 2. Decode activation JWT (C19) ===
+{
+  "user": { "bvn": "00000000000", "password": "Fintrage2024!" },
+  "activationCode": "8968"
+}
+
+=== 4. Brute force (C12) ===
+30 wrong attempts -&gt; blocked: 0
+correct password after 30 tries -&gt; HTTP 200 in 0.04s
+
+=== 5. GET /me (C20) ===
+{ "password": "$pbkdf2-sha256$f5cc585dbb676a75$c3…", "bvn": "00000000000", … }
+
+=== 6. KYC document exposure (C21) ===
+unauthenticated GET -&gt; HTTP 200, Cache-Control: public, max-age=2592000, immutable</pre>
+
+<p style="margin-top:28px">The full captured run lives in <code>lab/evidence.txt</code> in the repository. The lab server is intentionally insecure - run it locally only, never expose it.</p>
+
+<footer>ClearScope Security · independent red-team research · authorized testing only</footer>
+</main>
+</body>
+</html>

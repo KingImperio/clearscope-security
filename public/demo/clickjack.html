@@ -10,12 +10,12 @@
   .banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; background: #dc2626; color: #fff; padding: 12px 20px; font-size: 13px; font-weight: 600; text-align: center; letter-spacing: .02em; }
   .banner span { opacity: .8; font-weight: 400; }
   .stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
-  .fake-page { position: absolute; inset: 0; z-index: 10; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; }
-  .fake-page .logo { font-size: 28px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 8px; }
+  .fake-page { position: absolute; inset: 0; z-index: 10; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+  .fake-page .logo { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 4px; }
   .fake-page .logo span { color: #3b82f6; }
-  .fake-page .tagline { color: #94a3b8; font-size: 14px; margin-bottom: 32px; }
-  .fake-page .prize { font-size: 42px; font-weight: 800; color: #22c55e; margin-bottom: 8px; text-align: center; }
-  .fake-page .sub { color: #94a3b8; font-size: 15px; margin-bottom: 32px; text-align: center; max-width: 400px; }
+  .fake-page .tagline { color: #94a3b8; font-size: 13px; margin-bottom: 16px; }
+  .fake-page .prize { font-size: 32px; font-weight: 800; color: #22c55e; margin-bottom: 4px; text-align: center; }
+  .fake-page .sub { color: #94a3b8; font-size: 14px; margin-bottom: 18px; text-align: center; max-width: 400px; }
   .fake-btn { background: #16a34a; color: #fff; border: none; padding: 18px 48px; font-size: 18px; font-weight: 700; border-radius: 12px; cursor: pointer; box-shadow: 0 8px 32px rgba(22,163,74,.4); animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
   .fake-note { margin-top: 24px; color: #64748b; font-size: 12px; max-width: 420px; text-align: center; line-height: 1.6; }
@@ -32,8 +32,8 @@
 <a class="cs-skip" href="#main">Skip to content</a>
 <a id="main"></a>
 <div class="banner">
-  ⚠️ CLICKJACKING PROOF-OF-CONCEPT — The real fintrage.com.ng is loaded in a transparent iframe below this fake page.
-  <span>(No X-Frame-Options / CSP frame-ancestors → the browser allows it.)</span>
+  ⚠️ CLICKJACKING PROOF-OF-CONCEPT
+  <span>fintrage.com.ng loads in a transparent iframe below this fake page - no X-Frame-Options, no CSP frame-ancestors.</span>
 </div>
 
 <button class="toggle" onclick="toggleIframe()">👁 Toggle iframe visibility</button>
@@ -44,10 +44,10 @@
     <div class="logo">Fin<span>trage</span></div>
     <div class="tagline">Trusted by thousands across Nigeria</div>
     <div class="prize">₦50,000</div>
-    <div class="sub">You've been selected for a loyalty bonus. Click below to claim it now — offer expires in 10 minutes.</div>
+    <div class="sub">You've been selected for a loyalty bonus. Claim it now.</div>
     <button class="fake-btn" onclick="this.textContent='Claiming...'">CLAIM MY BONUS</button>
     <div class="fake-note">
-      In a real attack, the attacker positions the iframe so that this green button sits exactly on top of the real Fintrage <strong>"Login"</strong> button. The victim clicks the green button, and the real login modal opens — but the victim still thinks they're on the attacker's page. Credentials typed into the real form are captured by the real site but the attacker can also overlay fake fields.
+      In a real attack the iframe is positioned so this green button sits exactly over the real Fintrage <strong>"Login"</strong> button. The victim thinks they're on the attacker's page - but types into the real form.
     </div>
   </div>
 
